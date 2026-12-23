@@ -1,0 +1,32 @@
+<!doctype html><html lang=fr-CA><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Calibre • Achats électriques</title>
+<link rel=stylesheet href="base.css"><link rel=stylesheet href="app.css"><link rel=stylesheet href="studio.css"><body><div id="welcome" hidden aria-hidden="true"><div class=brand><svg viewBox="0 0 40 40"><path fill="#fa5119" d="M12 3h27l-5 9H17l-5 9 4 7h18l-5 9H10L1 21zm7 13h14l-5 9H14z"/></svg>Calibre</div></div>
+<script>
+(()=>{
+ const el=document.getElementById('welcome')
+ try{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('calibre-welcome'))return
+  sessionStorage.setItem('calibre-welcome','1')
+  el.hidden=false
+  const dismiss=()=>el.remove()
+  window.addEventListener('keydown',dismiss,{once:true})
+  window.addEventListener('pointerdown',dismiss,{once:true})
+  setTimeout(dismiss,1050)
+ }catch{}
+})()
+</script><header><nav><div class=brand><svg viewBox="0 0 40 40"><path fill="#fa5119" d="M12 3h27l-5 9H17l-5 9 4 7h18l-5 9H10L1 21zm7 13h14l-5 9H14z"/></svg>Calibre</div><div class=tabs><button id=compare onclick="setTab(false)">Comparateur</button><button id=orders onclick="setTab(true)">Ma liste</button></div>
+<select id=mode aria-label="Type de prix"><option value="catalog">Prix publics</option><option value="real">Mes prix</option></select></nav></header>
+<main id=desk><div class=hero><div class=scale aria-hidden=true></div>
+<div class=line><h1 id=pageTitle>Comparer les prix</h1><div class=actions><button onclick="suppliers()"><i data-i=shop></i>Fournisseurs</button></div></div>
+<div class="line logistics" id=logistics><div class=segment><button id=pick onclick="selectMode('pick')"><i data-i=shop></i>Cueillette aujourd’hui</button><button id=ship onclick="selectMode('ship')"><i data-i=truck></i>Livraison</button></div><div class=actions><button id=loc onclick="locate()"></button><button id=fees onclick="suppliers()">Frais de livraison</button></div></div>
+
+</div><div id=work>
+<section class=card><div class="line pad"><div class=search><input maxlength=90 id=query autocomplete=off type=search aria-label="Rechercher un produit" placeholder="Produit, marque ou référence…"></div><button class=primary onclick="lookup()" aria-label="Rechercher en direct"><i data-i=search></i></button><button class=add onclick="custom()"><i data-i=plus></i>Nouvel article</button></div>
+<div id=results aria-live=polite></div></section>
+<div id=recent></div><div id=productHeader></div><div id=summary></div></div>
+<div id=mini></div>
+<footer id=status></footer>
+<details><summary>Sources, prix et disponibilité</summary><p>Prix en dollars canadiens, hors taxes. Les mots de recherche sont transmis aux marchands en ligne (Lumen, Independent Electric Supply, Maple Electric Supply, Canada Breakers, Covalin, Jenco Canada, LED Warehouse, Trades Pro Supply, Mississauga Hardware et Aurora Industry), sauf exclusion dans les fournisseurs. Les prix horodatés proviennent des réponses de leurs sites et peuvent dépendre de leur cache. Les autres offres sont des relevés Web consultés le 21 décembre 2026, parfois à partir de pages indexées plus anciennes. Les prix peuvent varier en magasin. Les prix Web de référence ne garantissent ni le stock ni la desserte du lieu choisi. Les derniers tarifs publics saisis sans offre Web sont mémorisés par fournisseur et par succursale, sans reconduire la confirmation de disponibilité. Les prix au mètre sont distincts des prix par rouleau. Vérifie les conditionnements marqués « article » sur la fiche du fournisseur. Les marques et les modèles figurent dans une seule liste. Ajouter une offre conserve le tarif et le modèle du marchand dans ta liste.</p>
+<p>La localisation estime les distances à vol d’oiseau à partir du secteur postal ou de la ville. La liste des succursales est partielle. Les données de secteur proviennent de <a href="https://download.geonames.org/export/zip/" target=_blank rel=noopener>GeoNames</a> sous licence <a href="https://creativecommons.org/licenses/by/4.0/" target=_blank rel=noopener>CC BY 4.0</a>. Les répertoires de <a href="https://www.lumen.ca/fr/succursales">Lumen</a> et de <a href="https://stores.homedepot.ca/qc/fr.html">Home Depot</a> complètent les fiches locales.</p>
+<p>Les heures régulières et exceptionnelles sont celles publiées lors du relevé du 21 décembre 2026. Les jours fériés sans horaire publié restent à vérifier. Les ouvertures sont calculées à l’heure de l’Est. Aucune connexion aux inventaires ni aux caisses des détaillants. Les confirmations sont saisies par toi pour le lieu, le mode, la date et la quantité indiqués. Vérifie les frais, les délais et les formats sur les sites avant de commander. La liste ne passe aucune commande. Seules tes données de ce navigateur sont conservées. Le GPS est facultatif.</p></details></main>
+<dialog id=drawer aria-labelledby=drawerTitle><div class="line drawerHead"><h2 id=drawerTitle>Ma liste de matériel</h2><button onclick="setTab(false)" aria-label="Fermer ma liste"><i data-i=close></i></button></div><div id=basket></div></dialog><dialog id=modal><form id=form><div class=line><h2 id=title></h2><button aria-label="Fermer" type=button onclick="modal.close()"><i data-i=close></i></button></div><div id=fields></div><p id=err class=danger role=alert></p><div class=actions><button id=submit class=primary>Enregistrer</button></div></form></dialog>
+<script src="catalogue.js"></script><script src="utils.js"></script><script src="pickup.js"></script><script src="search.js"></script><script src="material.js"></script><script src="studio.js"></script><script src="app.js"></script></html>

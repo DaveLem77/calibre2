@@ -1,0 +1,114 @@
+:root{--ink:#18181b;--orange:#ff6321;--line:#e8e8e8;--green:#126b4a}
+body{background:#f8f9fa;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{border-color:var(--line)}
+.brand{letter-spacing:-1.45px;gap:7px;font-size:25px}
+.brand path{fill:var(--orange)}
+main,nav{width:min(1100px,92%)}
+button,select,.segment,.step{border-radius:12px}
+button{transition:color .16s,background .16s,transform .16s,border-color .16s}
+button:active{transform:scale(.974)}
+button:focus-visible,summary:focus-visible{outline:2px solid #ec661e;outline-offset:2px}
+.card{border:1px solid var(--line);border-radius:20px;box-shadow:0 3px 9px #1a1c2303}
+.hero{position:relative}
+.hero h1{font-size:clamp(29px,4vw,44px);font-weight:650;letter-spacing:-.052em}
+.scale{height:5px;width:64px;background:repeating-linear-gradient(90deg,var(--orange) 0 2px,transparent 2px 8px);margin-bottom:16px}
+.home .hero{padding:58px 0 0;background:url(coil.svg) no-repeat right 162px top 0 / 196px auto}
+.home .logistics{margin-top:46px}
+.segment{background:#eceef0}
+.segment .on{box-shadow:0 1px 4px #15181c12}
+#work>.card{box-shadow:0 9px 30px #1b222709,0 2px 5px #1b222704}
+#work>.card:focus-within{border-color:#cccdd0}
+#work .line.pad{padding:12px}
+#work .search{min-width:0}
+#work #query{background:transparent;border:0;box-shadow:none;outline:none;font-size:17px;width:100%;min-width:0}
+#work .pad>.primary{height:46px;width:48px;background:#202023;border-radius:14px}
+#work .pad>.primary:hover{background:#444448}
+#work .add{height:46px;background:#f7f8f9;border:none}
+#recent:not(:empty){display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:18px 4px;color:#67696d;font-size:13px}
+#recent button{padding:7px 12px;font-weight:450;border-radius:20px;overflow-wrap:anywhere}
+#recent button:last-child{background:none;border:none;padding:6px}
+.match{padding-block:14px;animation:appear .22s ease-out}
+.matches{max-height:54vh}
+.skeleton{height:188px;background:linear-gradient(105deg,transparent 30%,#ffffffa6 50%,transparent 70%) 0 0 / 200% 100%,repeating-linear-gradient(#f3f4f5 0 46px,white 46px 63px);animation:shine 1.2s infinite;margin:12px 22px}
+@keyframes shine{to{background-position:-200% 0,0 0}}
+#productHeader .pickHead{border:none;background:transparent;box-shadow:none;padding:10px 0}
+.pickHead .product{background:transparent}
+.pickHead .product img{display:none}
+#summary .priceBoard{align-items:start;overflow:visible;background:#fff}
+#summary .balance{background:white;color:var(--ink);border-radius:20px;padding:28px;position:sticky;top:12px}
+#summary .balance :is(.eyebrow,.meta){color:#67696e}
+#summary .balance .gain{color:var(--ink)}
+#summary .diff{color:var(--green);max-width:none}
+.showPic{border:none;padding:0;width:100%;margin:0 auto 28px;display:grid;place-items:center;cursor:zoom-in}
+.showPic img{width:100%;height:210px;object-fit:contain}
+.showPic svg{width:70px;height:70px;color:#bbb}
+#summary .ledger{border-left:1px solid var(--line);width:100%;border-radius:0 20px 20px 0;overflow:hidden}
+.priceOffer{padding:21px 19px}
+.lowest{background:#f0faf5}
+.bestTag{display:inline-block;font-weight:600;color:var(--green);font-size:11px;margin-left:8px}
+.lowest strong{color:var(--green)}
+.offerBuy strong{font-size:21px;letter-spacing:-.7px}
+.offerBuy button.selectPrice{width:39px;height:39px;min-height:39px;border-radius:50%;padding:0;color:#333;background:white;border:1px solid #dfe1e3;display:flex}
+.offerBuy button.selectPrice span{display:none}
+.offerBuy button.selectPrice svg{width:18px;height:18px}
+.offerBuy button.selectPrice:is(:hover,.added){color:var(--green);border-color:#8fc9ae;background:#f6fffa}
+.offerName details.moreInfo{margin:6px 0 0;padding:0;border:0;color:#53555a;font-size:12px}
+.moreInfo summary{font-size:12px;font-weight:500;cursor:pointer}
+#mini{position:sticky;bottom:14px;z-index:3}
+#mini .miniList{box-shadow:0 5px 24px #161c2412;background:#fffffffa;animation:appear .23s ease-out}
+.badge{display:inline-block;background:#ffeadf;color:#a43809;border-radius:20px;padding:3px 7px;margin-left:4px;font-size:12px}
+.pulse .badge,#grandTotal b{animation:bump .36s ease-out}
+body:has(#drawer[open]){overflow:hidden}
+#drawer{margin:0 0 0 auto;padding:0 22px 32px;width:min(680px,100%);max-width:100%;height:100dvh;max-height:100dvh;overflow:auto;background:#f8f9fa;border:none;border-radius:22px 0 0 22px}
+#drawer[open]{animation:slide .27s cubic-bezier(.2,.75,.3,1)}
+#drawer::backdrop{background:#13161842;backdrop-filter:blur(3px)}
+.drawerHead{position:sticky;top:0;background:#f8f9faf7;z-index:2;padding:21px 0 12px}
+.drawerHead h2{font-size:23px;letter-spacing:-.9px}
+#drawer .materialRow{grid-template-columns:50px minmax(0,1fr) auto;gap:10px;padding:16px}
+#drawer .lineName{grid-area:1/2;min-height:0}
+#drawer .listThumb{grid-area:1/1;align-self:start}
+#drawer .remove{grid-area:1/3;align-self:start;justify-self:end}
+#drawer .step{grid-area:2/2;justify-self:start}
+#drawer .extended{grid-area:2/3}
+#drawer .storeHead{padding:16px}
+.optimizer{padding:20px}
+.optimizer h2{margin-bottom:12px}
+.optimizer button{width:100%;display:flex;align-items:center;gap:8px;border:none;border-top:1px solid var(--line);border-radius:0;padding:16px 0;text-align:left}
+.optimizer button span{flex:1}
+.optimizer small{font-weight:400}
+.optimizer .potential,.saveHint{color:var(--green)}
+@keyframes slide{from{transform:translateX(100%)}}
+@keyframes appear{from{opacity:.4;transform:translateY(4px)}}
+@keyframes bump{50%{transform:scale(1.06);color:var(--green)}}
+@media(max-width:850px){
+.home .hero{background:none;padding:14px 0 0}
+.home .logistics{margin-top:20px}
+#summary .priceBoard{display:block}
+#summary .balance{position:static;display:block;padding:18px;min-height:152px}
+#summary .showPic{float:left;width:33%;margin:0 14px 0 0}
+.showPic img{height:115px}
+#summary .amount{font-size:30px}
+#summary .meta,#summary .diff{margin-top:6px}
+#summary .ledger{border:0;border-top:1px solid var(--line);border-radius:0 0 20px 20px}
+}
+@media(max-width:620px){
+main,nav{width:94%}
+.hero>.line:first-of-type{gap:5px}
+.hero>.line:not(.logistics) .actions{width:auto}
+.hero>.line:not(.logistics) button{background:none;border:none;color:#59595e;font-size:12px;padding:4px}
+.hero h1{font-size:25px}
+.scale{margin-bottom:9px}
+#work #query{font-size:16px;padding:9px 3px}
+#work .pad>.primary,#work .pad>.add{height:41px}
+.priceOffer{padding:15px 10px;gap:9px}
+.offerBuy strong{font-size:17px}
+.bestTag{display:block;margin:4px 0 0}
+#drawer{padding:0 10px 25px;border-radius:0}
+#drawer .materialRow{padding:12px;grid-template-columns:42px minmax(0,1fr) auto}
+#drawer .step{grid-column:1/3}
+#drawer .storeHead{flex-wrap:wrap}
+#mini .miniList{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+#summary .balance img,.priceOffer .logo img{opacity:1}
+#summary .ledger .priceOffer .offerName .moreInfo summary{line-height:1.6}
